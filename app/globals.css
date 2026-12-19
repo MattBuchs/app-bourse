@@ -1,26 +1,97 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  color-scheme: light;
+  --plane: #f5f6f4;
+  --surface: #ffffff;
+  --ink: #191919;
+  --muted: #5f6360;
+  --line: #e3e5e1;
+  --axis: #c2c5c0;
+  --accent: #1b64be;
+  --accent-soft: #e8f0fb;
+  --on-accent: #ffffff;
+  --up: #006c10;
+  --down: #b3261e;
+  --warn-soft: #fdf3dc;
+  --s1: #257de0;
+  --s2: #f47230;
+  --s3: #00b894;
+  --s4: #f2a600;
+  --s5: #ee7fac;
+  --s6: #008a17;
+  --s7: #6a4ce2;
+  --s8: #ec4647;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    color-scheme: dark;
+    --plane: #0d0e0d;
+    --surface: #191919;
+    --ink: #efefef;
+    --muted: #a3a6a2;
+    --line: #303230;
+    --axis: #4a4d49;
+    --accent: #84b9f3;
+    --accent-soft: #1c2a3b;
+    --on-accent: #0b0b0b;
+    --up: #53c556;
+    --down: #ff8f87;
+    --warn-soft: #352a12;
+    --s1: #338ced;
+    --s2: #e76624;
+    --s3: #00a888;
+    --s4: #d28e05;
+    --s5: #e24d8b;
+    --s6: #0aac23;
+    --s7: #9887ef;
+    --s8: #eb6263;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --color-plane: var(--plane);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-axis: var(--axis);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-up: var(--up);
+  --color-down: var(--down);
+  --color-warn-soft: var(--warn-soft);
+  --font-sans: var(--font-geist-sans);
+}
+
+@layer base {
+  body {
+    background: var(--plane);
+    color: var(--ink);
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  summary, button:not(:disabled) { cursor: pointer; }
+}
+
+@layer components {
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; min-width: 0; }
+  .h2 { font-size: 1.125rem; font-weight: 600; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.5rem; padding: 0 1rem; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-weight: 550; white-space: nowrap; }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:disabled { opacity: .55; }
+  .btn-quiet { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+  .btn-quiet:hover { background: var(--accent-soft); filter: none; }
+  .field { display: grid; gap: .3rem; font-size: .875rem; color: var(--muted); min-width: 0; }
+  .input { width: 100%; min-height: 2.5rem; padding: 0 .7rem; border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 1rem; }
+  .table { position: relative; width: 100%; border-collapse: collapse; font-size: .9375rem; font-variant-numeric: tabular-nums; }
+  .table th { font-weight: 500; font-size: .8125rem; color: var(--muted); text-align: left; padding: .5rem .75rem; border-bottom: 1px solid var(--axis); white-space: nowrap; }
+  .table td { padding: .7rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .table tbody tr:last-child td { border-bottom: 0; }
+  .table .n { text-align: right; white-space: nowrap; }
+  .table :is(th, td):first-child { padding-left: 0; }
+  .table :is(th, td):last-child { padding-right: 0; }
 }
